@@ -1,4 +1,5 @@
 ﻿using EstoqueApi.DTOs;
+using EstoqueApi.Models;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using System.Text;
@@ -6,9 +7,9 @@ using System.Text.Json;
 
 namespace EstoqueApi
 {
-    public class Consumidor
+    public class OrderCreatedConsumer
     {
-        public static async Task AdicionarConsumidorEventoPedido()
+        public static async Task AddOrderCreatedConsumer(Services.Products.IProductService productService)
         {
             var factory = new ConnectionFactory { HostName = "localhost" };
             using var connection = await factory.CreateConnectionAsync();
@@ -18,13 +19,18 @@ namespace EstoqueApi
                 arguments: null);
 
             var consumer = new AsyncEventingBasicConsumer(channel);
-            consumer.ReceivedAsync += (model, ea) =>
+            consumer.ReceivedAsync += async (model, ea) =>
             {
                 var body = ea.Body.ToArray();
                 var message = Encoding.UTF8.GetString(body);
-                var myObject = JsonSerializer.Deserialize<CreateOrderDto>(message);
+                var order = JsonSerializer.Deserialize<Order>(message);
+                
+                foreach (var item in order.Items)
+                {
+                    await productService.UpdateProductStockAsync(item.ProductId, item.Quantity);
+                }
                 Console.WriteLine($" [x] Received {message}");
-                return Task.CompletedTask;
+                return;
             };
 
             await channel.BasicConsumeAsync("pedido", autoAck: true, consumer: consumer);

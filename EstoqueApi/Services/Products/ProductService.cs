@@ -83,6 +83,20 @@ namespace EstoqueApi.Services.Products
             await _context.SaveChangesAsync();
             return "Produto Atualizado Com Sucesso!";
         }
+        public async Task<string> UpdateProductStockAsync(int id, int quantity)
+        {
+            var product = await _context.Products.FindAsync(id);
+            if (product == null)
+            {
+                throw new Exception("Produto não encontrado.");
+            }
+
+            product.Stock -= quantity;
+
+            _context.Products.Update(product);
+            await _context.SaveChangesAsync();
+            return "Estoque do produto atualizado com sucesso!";
+        }
 
         public async Task<IEnumerable<ProductResponseDto>> DeleteProductAsync(int id)
         {

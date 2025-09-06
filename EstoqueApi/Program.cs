@@ -19,10 +19,11 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+var serviceProvider = builder.Services.BuildServiceProvider();
+var productService = serviceProvider.GetRequiredService<IProductService>();
+await OrderCreatedConsumer.AddOrderCreatedConsumer(productService);
+
 var app = builder.Build();
-
-await Consumidor.AdicionarConsumidorEventoPedido();
-
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -31,7 +32,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 
 }
-
 
 
 app.UseHttpsRedirection();

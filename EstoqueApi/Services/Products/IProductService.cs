@@ -10,5 +10,6 @@ namespace EstoqueApi.Services.Products
         Task<IEnumerable<ProductResponseDto>> DeleteProductAsync(int id);
         Task<string> RegisterProductAsync(RegisterProductDto registerProductDto);  
         Task<string> UpdateProductAsync(int id, ProductUpdateDto productUpdateDto);
+        Task<string> UpdateProductStockAsync(int id, int quantity);
     }
 }
