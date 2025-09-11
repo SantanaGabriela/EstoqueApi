@@ -11,5 +11,6 @@ namespace EstoqueApi.Services.Products
         Task<string> RegisterProductAsync(RegisterProductDto registerProductDto);  
         Task<string> UpdateProductAsync(int id, ProductUpdateDto productUpdateDto);
         Task<string> UpdateProductStockAsync(int id, int quantity);
+        Task<int> GetProductStockAsync(int id);
     }
 }

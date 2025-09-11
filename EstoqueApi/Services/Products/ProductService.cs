@@ -44,10 +44,7 @@ namespace EstoqueApi.Services.Products
                     Stock = p.Stock,
                 })
                 .ToListAsync();
-            if (products == null || !products.Any())
-            {
-                throw new Exception("Produto não encontrado.");
-            }
+            
             return products;
         }
 
@@ -90,6 +87,10 @@ namespace EstoqueApi.Services.Products
             {
                 throw new Exception("Produto não encontrado.");
             }
+            if (product.Stock < quantity)
+            {
+                throw new Exception("Estoque insuficiente para a quantidade solicitada.");
+            }
 
             product.Stock -= quantity;
 
@@ -115,6 +116,15 @@ namespace EstoqueApi.Services.Products
                 Stock = p.Stock,
             }).ToListAsync();
             return products;
+        }
+        public async Task<int> GetProductStockAsync(int id)
+        {
+            var product = await _context.Products.FindAsync(id);
+            if (product == null)
+            {
+                throw new Exception("Produto não encontrado.");
+            }
+            return product.Stock;
         }
     }
 }

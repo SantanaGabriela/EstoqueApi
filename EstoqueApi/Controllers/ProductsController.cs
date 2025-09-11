@@ -26,7 +26,12 @@ namespace EstoqueApi.Controllers
         [HttpGet("api/products/{id}")]
         public async Task<ActionResult<IEnumerable<ProductResponseDto>>> GetProductById(int id)
         {
+            
             var products = await _productService.GetByIdAsync(id);
+            if (products == null || !products.Any())
+            {
+                return NotFound();
+            }
             return Ok(products);
         }
 
@@ -50,6 +55,11 @@ namespace EstoqueApi.Controllers
             var result = await _productService.DeleteProductAsync(id);
             return Ok(result);
         }
-
+        [HttpGet("api/products/{id}/stock")]
+        public async Task<ActionResult<int>> GetProductStock(int id)
+        {
+            var stock = await _productService.GetProductStockAsync(id);
+            return Ok(stock);
+        }
     }
 }
