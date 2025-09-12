@@ -2,10 +2,12 @@
 using EstoqueApi.DTOs;
 using EstoqueApi.Models;
 using EstoqueApi.Services.Products;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EstoqueApi.Controllers
 {
+    [Authorize]
     public class ProductsController : Controller
     {
         private readonly IProductService _productService;
